@@ -10,8 +10,35 @@ How to samples of Rust testing libraries:
 ## Assumptions
 ### Required configuration
 * you have the basic concepts about Rust language. 
+* you have the basic concepts about how to Rust language handles the test cases. 
 * you have the basic concepts about unit test cases (act, arrange, assert). 
 * you have the basic concepts about unit integration cases. 
+
+## Implemented test cases
+### Unit test cases
+#### constant values
+* src/constant: implement basic unit test cases for constant values (useful as double check to prevent unexpected constants changes)
+#### controller
+* src/controller/foo_controller.rs: implement unit test cases for all endpoint basic scenarios and edge cases using:
+  * tower to mock endpoint http behavior 
+  * mockall to mock dependencies
+* src/controller/health_controller.rs: implement unit test cases for all endpoint basic scenarios and edge cases using:
+  * tower to mock endpoint http behavior 
+#### dto
+* src/dto/foo_get_request.rs: implement basic unit test cases for DTO value
+* src/dto/foo_post_request.rs: implement basic unit test cases for DTO value
+* src/dto/health.rs: implement basic unit test cases for DTO value
+#### service
+* src/service/foo_service.rs: implement unit test cases for all endpoint basic scenarios and edge cases using:
+  * rstest for parametrized test 
+  * wiremock to mock third party API behavior
+
+### Integration test cases
+#### map_get_flow
+* tests/integration/foo_get_integration_test.rs: implements "happy-path" integration test case scenario of the complete get endpoint flow using wiremock to mock third party API behavior
+#### map_post_flow
+* tests/integration/foo_post_integration_test.rs: implements "happy-path" integration test case scenario of the complete post endpoint flow using wiremock to mock third party API behavior
+
 
 ## End-points
 ### Health
